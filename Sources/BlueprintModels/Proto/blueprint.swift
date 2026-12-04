@@ -3931,6 +3931,10 @@ public enum BlueprintPuzzleTypes: Int, CaseIterable, Hashable, Equatable, Sendab
     case wordiply = 15
     case ontheball = 16
     case filmreveal = 17
+    case crosswordMaxi = 18
+    case colourconnect = 19
+    case wordbox = 20
+    case imposters = 21
     case unrecognized = 9999
 
     internal init(proto: ProtoPuzzleTypes) {
