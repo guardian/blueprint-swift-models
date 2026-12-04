@@ -369,6 +369,10 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
   case wordiply // = 15
   case ontheball // = 16
   case filmreveal // = 17
+  case crosswordMaxi // = 18
+  case colourconnect // = 19
+  case wordbox // = 20
+  case imposters // = 21
   case UNRECOGNIZED(Int)
 
   init() {
@@ -394,6 +398,10 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
     case 15: self = .wordiply
     case 16: self = .ontheball
     case 17: self = .filmreveal
+    case 18: self = .crosswordMaxi
+    case 19: self = .colourconnect
+    case 20: self = .wordbox
+    case 21: self = .imposters
     default: self = .UNRECOGNIZED(rawValue)
     }
   }
@@ -417,6 +425,10 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
     case .wordiply: return 15
     case .ontheball: return 16
     case .filmreveal: return 17
+    case .crosswordMaxi: return 18
+    case .colourconnect: return 19
+    case .wordbox: return 20
+    case .imposters: return 21
     case .UNRECOGNIZED(let i): return i
     }
   }
@@ -440,6 +452,10 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
     .wordiply,
     .ontheball,
     .filmreveal,
+    .crosswordMaxi,
+    .colourconnect,
+    .wordbox,
+    .imposters,
   ]
 
 }
@@ -4763,7 +4779,7 @@ extension ProtoPuzzleSubType: SwiftProtobuf._ProtoNameProviding {
 }
 
 extension ProtoPuzzleTypes: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0PUZZLE_TYPES_UNSPECIFIED\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICK\0\u{1}PUZZLE_TYPES_CROSSWORD_MINI\0\u{1}PUZZLE_TYPES_CROSSWORD_CRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICKCRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_WEEKEND\0\u{2}\u{2}PUZZLE_TYPES_SUDOKU_EASY\0\u{1}PUZZLE_TYPES_SUDOKU_MEDIUM\0\u{1}PUZZLE_TYPES_SUDOKU_HARD\0\u{1}PUZZLE_TYPES_SUDOKU_KILLER\0\u{1}PUZZLE_TYPES_CROSSWORD_PRIZE\0\u{1}PUZZLE_TYPES_CROSSWORD_QUIPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_SUNDAYQUICK\0\u{1}PUZZLE_TYPES_WORDWHEEL\0\u{1}PUZZLE_TYPES_WORDIPLY\0\u{1}PUZZLE_TYPES_ONTHEBALL\0\u{1}PUZZLE_TYPES_FILMREVEAL\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0PUZZLE_TYPES_UNSPECIFIED\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICK\0\u{1}PUZZLE_TYPES_CROSSWORD_MINI\0\u{1}PUZZLE_TYPES_CROSSWORD_CRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICKCRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_WEEKEND\0\u{2}\u{2}PUZZLE_TYPES_SUDOKU_EASY\0\u{1}PUZZLE_TYPES_SUDOKU_MEDIUM\0\u{1}PUZZLE_TYPES_SUDOKU_HARD\0\u{1}PUZZLE_TYPES_SUDOKU_KILLER\0\u{1}PUZZLE_TYPES_CROSSWORD_PRIZE\0\u{1}PUZZLE_TYPES_CROSSWORD_QUIPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_SUNDAYQUICK\0\u{1}PUZZLE_TYPES_WORDWHEEL\0\u{1}PUZZLE_TYPES_WORDIPLY\0\u{1}PUZZLE_TYPES_ONTHEBALL\0\u{1}PUZZLE_TYPES_FILMREVEAL\0\u{1}PUZZLE_TYPES_CROSSWORD_MAXI\0\u{1}PUZZLE_TYPES_COLOURCONNECT\0\u{1}PUZZLE_TYPES_WORDBOX\0\u{1}PUZZLE_TYPES_IMPOSTERS\0")
 }
 
 extension ProtoNavCardType: SwiftProtobuf._ProtoNameProviding {
