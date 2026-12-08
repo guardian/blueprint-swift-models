@@ -701,6 +701,9 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
     public let condensedPaletteDark: BlueprintPalette?
     public let puzzle: BlueprintPuzzle?
     public let eventGraphic: BlueprintEventGraphic?
+
+    // A promotional sticker that can optionally be displayed on the card.
+    public let promoSticker: BlueprintPromoSticker?
     public let _localID = UUID()
     public private(set) var _backingData: Data?
 
@@ -734,7 +737,8 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
          condensedPaletteLight: BlueprintPalette?,
          condensedPaletteDark: BlueprintPalette?,
          puzzle: BlueprintPuzzle?,
-         eventGraphic: BlueprintEventGraphic?
+         eventGraphic: BlueprintEventGraphic?,
+         promoSticker: BlueprintPromoSticker?
     ) {
         self.type = type
         self.article = article
@@ -766,6 +770,7 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
         self.condensedPaletteDark = condensedPaletteDark
         self.puzzle = puzzle
         self.eventGraphic = eventGraphic
+        self.promoSticker = promoSticker
     }
 
     public init?(data: Data) {
@@ -919,6 +924,11 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
             self.eventGraphic = BlueprintEventGraphic(proto: proto.eventGraphic)
         } else {
             self.eventGraphic = nil
+        }
+        if proto.hasPromoSticker {
+            self.promoSticker = BlueprintPromoSticker(proto: proto.promoSticker)
+        } else {
+            self.promoSticker = nil
         }
     }
 }
@@ -2592,6 +2602,52 @@ public struct BlueprintPodcastSeries: Hashable, Equatable, Sendable {
             self.latestEpisode = BlueprintAudio(proto: proto.latestEpisode)
         } else {
             self.latestEpisode = nil
+        }
+    }
+}
+
+public struct BlueprintPromoSticker: Hashable, Equatable, Sendable {
+
+    // Text to display in the promo sticker.
+    public let text: String
+
+    // The color palette to use for the light theme.
+    public let paletteLight: BlueprintPalette
+
+    // The color palette to use for the dark theme.
+    public let paletteDark: BlueprintPalette
+    public private(set) var _backingData: Data?
+
+    public init(
+         text: String,
+         paletteLight: BlueprintPalette,
+         paletteDark: BlueprintPalette
+    ) {
+        self.text = text
+        self.paletteLight = paletteLight
+        self.paletteDark = paletteDark
+    }
+
+    public init?(data: Data) {
+        if let proto = try? ProtoPromoSticker(serializedBytes: data) {
+            self.init(proto: proto)
+            self._backingData = data
+        } else {
+            return nil
+        }
+    }
+
+    internal init?(proto: ProtoPromoSticker) {
+        self.text = proto.text
+        if let paletteLight = BlueprintPalette(proto: proto.paletteLight) as BlueprintPalette? {
+            self.paletteLight = paletteLight
+        } else {
+            return nil
+        }
+        if let paletteDark = BlueprintPalette(proto: proto.paletteDark) as BlueprintPalette? {
+            self.paletteDark = paletteDark
+        } else {
+            return nil
         }
     }
 }
