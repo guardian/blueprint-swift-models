@@ -3503,6 +3503,16 @@ struct ProtoCard: @unchecked Sendable {
   /// Clears the value of `eventGraphic`. Subsequent reads from it will return its default value.
   mutating func clearEventGraphic() {_uniqueStorage()._eventGraphic = nil}
 
+  ///* A promotional sticker that can optionally be displayed on the card. 
+  var promoSticker: ProtoPromoSticker {
+    get {return _storage._promoSticker ?? ProtoPromoSticker()}
+    set {_uniqueStorage()._promoSticker = newValue}
+  }
+  /// Returns true if `promoSticker` has been explicitly set.
+  var hasPromoSticker: Bool {return _storage._promoSticker != nil}
+  /// Clears the value of `promoSticker`. Subsequent reads from it will return its default value.
+  mutating func clearPromoSticker() {_uniqueStorage()._promoSticker = nil}
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   enum CardType: SwiftProtobuf.Enum, Swift.CaseIterable {
@@ -4340,6 +4350,43 @@ struct ProtoBasicTag: Sendable {
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
+}
+
+///* A promotional sticker that can optionally be displayed on cards. 
+struct ProtoPromoSticker: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  ///* Text to display in the promo sticker. 
+  var text: String = String()
+
+  ///* The color palette to use for the light theme. 
+  var paletteLight: ProtoPalette {
+    get {return _paletteLight ?? ProtoPalette()}
+    set {_paletteLight = newValue}
+  }
+  /// Returns true if `paletteLight` has been explicitly set.
+  var hasPaletteLight: Bool {return self._paletteLight != nil}
+  /// Clears the value of `paletteLight`. Subsequent reads from it will return its default value.
+  mutating func clearPaletteLight() {self._paletteLight = nil}
+
+  ///* The color palette to use for the dark theme. 
+  var paletteDark: ProtoPalette {
+    get {return _paletteDark ?? ProtoPalette()}
+    set {_paletteDark = newValue}
+  }
+  /// Returns true if `paletteDark` has been explicitly set.
+  var hasPaletteDark: Bool {return self._paletteDark != nil}
+  /// Clears the value of `paletteDark`. Subsequent reads from it will return its default value.
+  mutating func clearPaletteDark() {self._paletteDark = nil}
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _paletteLight: ProtoPalette? = nil
+  fileprivate var _paletteDark: ProtoPalette? = nil
 }
 
 ///*
@@ -7417,7 +7464,7 @@ extension ProtoEventGraphic: SwiftProtobuf.Message, SwiftProtobuf._MessageImplem
 
 extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".Card"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}type\0\u{1}article\0\u{1}boosted\0\u{1}compact\0\u{1}sublinks\0\u{3}html_fallback\0\u{1}branding\0\u{3}premium_content\0\u{3}sublinks_palette_light\0\u{3}sublinks_palette_dark\0\u{3}card_number\0\u{3}podcast_series\0\u{3}uri_fallback\0\u{4}\u{18}corresponding_tags\0\u{3}mega_boosted\0\u{3}trail_image_size\0\u{4}\u{2}sublinks_arrangement\0\u{3}boosted_headline\0\u{3}headline_position\0\u{3}card_size\0\u{3}boost_level\0\u{3}preferred_sublinks_arrangement\0\u{3}top_border_style\0\u{3}headline_weight\0\u{3}nav_card_type\0\u{3}should_hide_image\0\u{3}condensed_palette_light\0\u{3}condensed_palette_dark\0\u{1}puzzle\0\u{3}event_graphic\0\u{b}trail_image_aspect_ratio\0\u{c}(\u{1}")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}type\0\u{1}article\0\u{1}boosted\0\u{1}compact\0\u{1}sublinks\0\u{3}html_fallback\0\u{1}branding\0\u{3}premium_content\0\u{3}sublinks_palette_light\0\u{3}sublinks_palette_dark\0\u{3}card_number\0\u{3}podcast_series\0\u{3}uri_fallback\0\u{4}\u{18}corresponding_tags\0\u{3}mega_boosted\0\u{3}trail_image_size\0\u{4}\u{2}sublinks_arrangement\0\u{3}boosted_headline\0\u{3}headline_position\0\u{3}card_size\0\u{3}boost_level\0\u{3}preferred_sublinks_arrangement\0\u{3}top_border_style\0\u{3}headline_weight\0\u{3}nav_card_type\0\u{3}should_hide_image\0\u{3}condensed_palette_light\0\u{3}condensed_palette_dark\0\u{1}puzzle\0\u{3}event_graphic\0\u{3}promo_sticker\0\u{b}trail_image_aspect_ratio\0\u{c}(\u{1}")
 
   fileprivate class _StorageClass {
     var _type: ProtoCard.CardType = .unspecified
@@ -7450,6 +7497,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
     var _condensedPaletteDark: ProtoPalette? = nil
     var _puzzle: ProtoPuzzle? = nil
     var _eventGraphic: ProtoEventGraphic? = nil
+    var _promoSticker: ProtoPromoSticker? = nil
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -7490,6 +7538,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
       _condensedPaletteDark = source._condensedPaletteDark
       _puzzle = source._puzzle
       _eventGraphic = source._eventGraphic
+      _promoSticker = source._promoSticker
     }
   }
 
@@ -7538,6 +7587,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
         case 52: try { try decoder.decodeSingularMessageField(value: &_storage._condensedPaletteDark) }()
         case 53: try { try decoder.decodeSingularMessageField(value: &_storage._puzzle) }()
         case 54: try { try decoder.decodeSingularMessageField(value: &_storage._eventGraphic) }()
+        case 55: try { try decoder.decodeSingularMessageField(value: &_storage._promoSticker) }()
         default: break
         }
       }
@@ -7640,6 +7690,9 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
       try { if let v = _storage._eventGraphic {
         try visitor.visitSingularMessageField(value: v, fieldNumber: 54)
       } }()
+      try { if let v = _storage._promoSticker {
+        try visitor.visitSingularMessageField(value: v, fieldNumber: 55)
+      } }()
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -7679,6 +7732,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
         if _storage._condensedPaletteDark != rhs_storage._condensedPaletteDark {return false}
         if _storage._puzzle != rhs_storage._puzzle {return false}
         if _storage._eventGraphic != rhs_storage._eventGraphic {return false}
+        if _storage._promoSticker != rhs_storage._promoSticker {return false}
         return true
       }
       if !storagesAreEqual {return false}
@@ -8186,6 +8240,50 @@ extension ProtoBasicTag: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementa
   static func ==(lhs: ProtoBasicTag, rhs: ProtoBasicTag) -> Bool {
     if lhs.id != rhs.id {return false}
     if lhs.webTitle != rhs.webTitle {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+extension ProtoPromoSticker: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".PromoSticker"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}text\0\u{3}palette_light\0\u{3}palette_dark\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularStringField(value: &self.text) }()
+      case 2: try { try decoder.decodeSingularMessageField(value: &self._paletteLight) }()
+      case 3: try { try decoder.decodeSingularMessageField(value: &self._paletteDark) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    if !self.text.isEmpty {
+      try visitor.visitSingularStringField(value: self.text, fieldNumber: 1)
+    }
+    try { if let v = self._paletteLight {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 2)
+    } }()
+    try { if let v = self._paletteDark {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 3)
+    } }()
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: ProtoPromoSticker, rhs: ProtoPromoSticker) -> Bool {
+    if lhs.text != rhs.text {return false}
+    if lhs._paletteLight != rhs._paletteLight {return false}
+    if lhs._paletteDark != rhs._paletteDark {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
