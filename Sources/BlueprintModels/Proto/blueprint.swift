@@ -704,6 +704,9 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
 
     // A promotional sticker that can optionally be displayed on the card.
     public let promoSticker: BlueprintPromoSticker?
+
+    // A subnav that can optionally be displayed on the card.
+    public let customSubnavID: String?
     public let _localID = UUID()
     public private(set) var _backingData: Data?
 
@@ -738,7 +741,8 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
          condensedPaletteDark: BlueprintPalette?,
          puzzle: BlueprintPuzzle?,
          eventGraphic: BlueprintEventGraphic?,
-         promoSticker: BlueprintPromoSticker?
+         promoSticker: BlueprintPromoSticker?,
+         customSubnavID: String?
     ) {
         self.type = type
         self.article = article
@@ -771,6 +775,7 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
         self.puzzle = puzzle
         self.eventGraphic = eventGraphic
         self.promoSticker = promoSticker
+        self.customSubnavID = customSubnavID
     }
 
     public init?(data: Data) {
@@ -929,6 +934,11 @@ public struct BlueprintCard: Hashable, Equatable, Sendable {
             self.promoSticker = BlueprintPromoSticker(proto: proto.promoSticker)
         } else {
             self.promoSticker = nil
+        }
+        if proto.hasCustomSubnavID {
+            self.customSubnavID = proto.customSubnavID
+        } else {
+            self.customSubnavID = nil
         }
     }
 }

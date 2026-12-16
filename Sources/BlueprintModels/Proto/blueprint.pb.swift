@@ -3517,6 +3517,16 @@ struct ProtoCard: @unchecked Sendable {
   /// Clears the value of `promoSticker`. Subsequent reads from it will return its default value.
   mutating func clearPromoSticker() {_uniqueStorage()._promoSticker = nil}
 
+  ///* A subnav that can optionally be displayed on the card. 
+  var customSubnavID: String {
+    get {return _storage._customSubnavID ?? String()}
+    set {_uniqueStorage()._customSubnavID = newValue}
+  }
+  /// Returns true if `customSubnavID` has been explicitly set.
+  var hasCustomSubnavID: Bool {return _storage._customSubnavID != nil}
+  /// Clears the value of `customSubnavID`. Subsequent reads from it will return its default value.
+  mutating func clearCustomSubnavID() {_uniqueStorage()._customSubnavID = nil}
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   enum CardType: SwiftProtobuf.Enum, Swift.CaseIterable {
@@ -7468,7 +7478,7 @@ extension ProtoEventGraphic: SwiftProtobuf.Message, SwiftProtobuf._MessageImplem
 
 extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".Card"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}type\0\u{1}article\0\u{1}boosted\0\u{1}compact\0\u{1}sublinks\0\u{3}html_fallback\0\u{1}branding\0\u{3}premium_content\0\u{3}sublinks_palette_light\0\u{3}sublinks_palette_dark\0\u{3}card_number\0\u{3}podcast_series\0\u{3}uri_fallback\0\u{4}\u{18}corresponding_tags\0\u{3}mega_boosted\0\u{3}trail_image_size\0\u{4}\u{2}sublinks_arrangement\0\u{3}boosted_headline\0\u{3}headline_position\0\u{3}card_size\0\u{3}boost_level\0\u{3}preferred_sublinks_arrangement\0\u{3}top_border_style\0\u{3}headline_weight\0\u{3}nav_card_type\0\u{3}should_hide_image\0\u{3}condensed_palette_light\0\u{3}condensed_palette_dark\0\u{1}puzzle\0\u{3}event_graphic\0\u{3}promo_sticker\0\u{b}trail_image_aspect_ratio\0\u{c}(\u{1}")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}type\0\u{1}article\0\u{1}boosted\0\u{1}compact\0\u{1}sublinks\0\u{3}html_fallback\0\u{1}branding\0\u{3}premium_content\0\u{3}sublinks_palette_light\0\u{3}sublinks_palette_dark\0\u{3}card_number\0\u{3}podcast_series\0\u{3}uri_fallback\0\u{4}\u{18}corresponding_tags\0\u{3}mega_boosted\0\u{3}trail_image_size\0\u{4}\u{2}sublinks_arrangement\0\u{3}boosted_headline\0\u{3}headline_position\0\u{3}card_size\0\u{3}boost_level\0\u{3}preferred_sublinks_arrangement\0\u{3}top_border_style\0\u{3}headline_weight\0\u{3}nav_card_type\0\u{3}should_hide_image\0\u{3}condensed_palette_light\0\u{3}condensed_palette_dark\0\u{1}puzzle\0\u{3}event_graphic\0\u{3}promo_sticker\0\u{3}custom_subnav_id\0\u{b}trail_image_aspect_ratio\0\u{c}(\u{1}")
 
   fileprivate class _StorageClass {
     var _type: ProtoCard.CardType = .unspecified
@@ -7502,6 +7512,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
     var _puzzle: ProtoPuzzle? = nil
     var _eventGraphic: ProtoEventGraphic? = nil
     var _promoSticker: ProtoPromoSticker? = nil
+    var _customSubnavID: String? = nil
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -7543,6 +7554,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
       _puzzle = source._puzzle
       _eventGraphic = source._eventGraphic
       _promoSticker = source._promoSticker
+      _customSubnavID = source._customSubnavID
     }
   }
 
@@ -7592,6 +7604,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
         case 53: try { try decoder.decodeSingularMessageField(value: &_storage._puzzle) }()
         case 54: try { try decoder.decodeSingularMessageField(value: &_storage._eventGraphic) }()
         case 55: try { try decoder.decodeSingularMessageField(value: &_storage._promoSticker) }()
+        case 56: try { try decoder.decodeSingularStringField(value: &_storage._customSubnavID) }()
         default: break
         }
       }
@@ -7697,6 +7710,9 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
       try { if let v = _storage._promoSticker {
         try visitor.visitSingularMessageField(value: v, fieldNumber: 55)
       } }()
+      try { if let v = _storage._customSubnavID {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 56)
+      } }()
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -7737,6 +7753,7 @@ extension ProtoCard: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementation
         if _storage._puzzle != rhs_storage._puzzle {return false}
         if _storage._eventGraphic != rhs_storage._eventGraphic {return false}
         if _storage._promoSticker != rhs_storage._promoSticker {return false}
+        if _storage._customSubnavID != rhs_storage._customSubnavID {return false}
         return true
       }
       if !storagesAreEqual {return false}
