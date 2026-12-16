@@ -373,6 +373,7 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
   case colourconnect // = 19
   case wordbox // = 20
   case imposters // = 21
+  case boxr // = 22
   case UNRECOGNIZED(Int)
 
   init() {
@@ -402,6 +403,7 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
     case 19: self = .colourconnect
     case 20: self = .wordbox
     case 21: self = .imposters
+    case 22: self = .boxr
     default: self = .UNRECOGNIZED(rawValue)
     }
   }
@@ -429,6 +431,7 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
     case .colourconnect: return 19
     case .wordbox: return 20
     case .imposters: return 21
+    case .boxr: return 22
     case .UNRECOGNIZED(let i): return i
     }
   }
@@ -456,6 +459,7 @@ enum ProtoPuzzleTypes: SwiftProtobuf.Enum, Swift.CaseIterable {
     .colourconnect,
     .wordbox,
     .imposters,
+    .boxr,
   ]
 
 }
@@ -4826,7 +4830,7 @@ extension ProtoPuzzleSubType: SwiftProtobuf._ProtoNameProviding {
 }
 
 extension ProtoPuzzleTypes: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0PUZZLE_TYPES_UNSPECIFIED\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICK\0\u{1}PUZZLE_TYPES_CROSSWORD_MINI\0\u{1}PUZZLE_TYPES_CROSSWORD_CRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICKCRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_WEEKEND\0\u{2}\u{2}PUZZLE_TYPES_SUDOKU_EASY\0\u{1}PUZZLE_TYPES_SUDOKU_MEDIUM\0\u{1}PUZZLE_TYPES_SUDOKU_HARD\0\u{1}PUZZLE_TYPES_SUDOKU_KILLER\0\u{1}PUZZLE_TYPES_CROSSWORD_PRIZE\0\u{1}PUZZLE_TYPES_CROSSWORD_QUIPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_SUNDAYQUICK\0\u{1}PUZZLE_TYPES_WORDWHEEL\0\u{1}PUZZLE_TYPES_WORDIPLY\0\u{1}PUZZLE_TYPES_ONTHEBALL\0\u{1}PUZZLE_TYPES_FILMREVEAL\0\u{1}PUZZLE_TYPES_CROSSWORD_MAXI\0\u{1}PUZZLE_TYPES_COLOURCONNECT\0\u{1}PUZZLE_TYPES_WORDBOX\0\u{1}PUZZLE_TYPES_IMPOSTERS\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0PUZZLE_TYPES_UNSPECIFIED\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICK\0\u{1}PUZZLE_TYPES_CROSSWORD_MINI\0\u{1}PUZZLE_TYPES_CROSSWORD_CRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_QUICKCRYPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_WEEKEND\0\u{2}\u{2}PUZZLE_TYPES_SUDOKU_EASY\0\u{1}PUZZLE_TYPES_SUDOKU_MEDIUM\0\u{1}PUZZLE_TYPES_SUDOKU_HARD\0\u{1}PUZZLE_TYPES_SUDOKU_KILLER\0\u{1}PUZZLE_TYPES_CROSSWORD_PRIZE\0\u{1}PUZZLE_TYPES_CROSSWORD_QUIPTIC\0\u{1}PUZZLE_TYPES_CROSSWORD_SUNDAYQUICK\0\u{1}PUZZLE_TYPES_WORDWHEEL\0\u{1}PUZZLE_TYPES_WORDIPLY\0\u{1}PUZZLE_TYPES_ONTHEBALL\0\u{1}PUZZLE_TYPES_FILMREVEAL\0\u{1}PUZZLE_TYPES_CROSSWORD_MAXI\0\u{1}PUZZLE_TYPES_COLOURCONNECT\0\u{1}PUZZLE_TYPES_WORDBOX\0\u{1}PUZZLE_TYPES_IMPOSTERS\0\u{1}PUZZLE_TYPES_BOXR\0")
 }
 
 extension ProtoNavCardType: SwiftProtobuf._ProtoNameProviding {
